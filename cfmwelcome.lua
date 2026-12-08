@@ -4,7 +4,7 @@ local PH = LibStub("AceAddon-3.0"):GetAddon(ADDON_NAME)
 local Welcome = { labels = {}, commandLabels = {} }
 
 local function L(key)
-    return PH.L and PH.L(key) or key
+    return CFM.L and CFM.L(key) or key
 end
 
 local function CreateLabel(parent, key, size, color, x, y, width, height)
@@ -89,7 +89,7 @@ function Welcome:CreateFrame()
 
     CreateLabel(frame, "COMMANDS_TITLE", 15, gold, x, y, width)
     y = y - 27
-    local commandKeys = {"CMD_MAIN", "CMD_MENU", "CMD_MATRIX", "CMD_IDS", "CMD_LOCK", "CMD_UNLOCK", "CMD_WELCOME"}
+    local commandKeys = {"CMD_MAIN", "CMD_MENU", "CMD_CAMPFIRE", "CMD_LOCK", "CMD_UNLOCK", "CMD_WELCOME"}
     self.commandKeys = commandKeys
     for _, key in ipairs(commandKeys) do
         local label = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -120,10 +120,10 @@ function Welcome:CreateFrame()
         self.dontShowText:SetFontObject("GameFontHighlight")
     end
     dontShow:SetScript("OnShow", function(button)
-        button:SetChecked(not PH.db.profile.showWelcome)
+        button:SetChecked(not CFM.db.profile.showWelcome)
     end)
     dontShow:SetScript("OnClick", function(button)
-        PH.db.profile.showWelcome = not button:GetChecked()
+        CFM.db.profile.showWelcome = not button:GetChecked()
     end)
 
     local settingsButton = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
@@ -166,9 +166,9 @@ function Welcome:Init()
     local eventFrame = CreateFrame("Frame")
     eventFrame:RegisterEvent("PLAYER_LOGIN")
     eventFrame:SetScript("OnEvent", function()
-        if PH.db.profile.showWelcome ~= false then Welcome:Show() end
+        if CFM.db.profile.showWelcome ~= false then Welcome:Show() end
         eventFrame:UnregisterEvent("PLAYER_LOGIN")
     end)
 end
 
-PH:RegisterModule("Welcome", Welcome)
+CampFireManager:RegisterModule("Welcome", Welcome)

@@ -20,19 +20,6 @@ InputMode.name = "InputMode"
 ------------------------------------------------------------
 
 local DATABASES = {
-    "Classic",
-    "BurningCrusade",
-    "Wrath of Lich King",
-    "Cataclysm",
-    "Mists of Pandaria",
-    "Warlords of Draenor",
-    "Legion",
-    "Battle for Azeroth",
-    "Shadowlands",
-    "Dragonflight",
-    "The War Within",
-    "Midnight",
-    "The Last Titan",
     "Forever",
 }
 

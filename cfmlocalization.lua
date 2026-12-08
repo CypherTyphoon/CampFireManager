@@ -5,56 +5,54 @@ local PH = LibStub("AceAddon-3.0"):GetAddon(ADDON_NAME)
 local Localization = {}
 local translations = {
     de = {
-        WELCOME_TITLE = "Professions Helper",
+        WELCOME_TITLE = "Camp Fire Manager",
         WELCOME_SUBTITLE = "Willkommen! Dein Helfer für Berufe, Materialien und herstellbare Gegenstände.",
-        OVERVIEW_TITLE = "Was bietet Professions Helper?",
+        OVERVIEW_TITLE = "Was bietet Camp Fire Manager?",
         OVERVIEW_TEXT = "Das Addon unterstützt dich bei der Übersicht deiner Berufsressourcen, Materialien, Skill-Anforderungen und herstellbaren Gegenstände. Die Anzeige lässt sich über die Einstellungen an deine Spielweise anpassen.",
         COMMANDS_TITLE = "Offizielle Chat-Befehle",
-        CMD_MAIN = "/ph – Hauptmenü öffnen",
-        CMD_MENU = "/ph menu oder /ph config – Einstellungen öffnen",
-        CMD_MATRIX = "/ph matrix – PHMatrix öffnen",
-        CMD_IDS = "/ph id oder /ph tooltip – Tooltip-ID-Verwaltung öffnen",
-        CMD_LOCK = "/ph lock – alle Addon-Frames fixieren",
-        CMD_UNLOCK = "/ph unlock – alle Addon-Frames beweglich machen",
-        CMD_WELCOME = "/ph welcome – diesen Willkommensbildschirm erneut öffnen",
+        CMD_MAIN = "/cfm – Hauptmenü öffnen",
+        CMD_MENU = "/cfm menu oder /cfm config – Einstellungen öffnen",
+        CMD_CAMPFIRE = "/cfm campfire – Campfire-Ansicht öffnen",
+        CMD_LOCK = "/cfm lock – alle Addon-Frames fixieren",
+        CMD_UNLOCK = "/cfm unlock – alle Addon-Frames beweglich machen",
+        CMD_WELCOME = "/cfm welcome – diesen Willkommensbildschirm erneut öffnen",
         DEVTOOLS_TITLE = "Entwicklungswerkzeuge",
-        DEV_LANGUAGE = "/phlanguage de|en – Sprache für Tests umstellen",
+        DEV_LANGUAGE = "/cfmlanguage de|en – Sprache für Tests umstellen",
         SETTINGS_TITLE = "Einstellungen",
-        SETTINGS_TEXT = "Die Konfiguration erreichst du jederzeit über /ph, /ph menu oder /ph config. Dort findest du die allgemeinen Optionen sowie die Einstellungen für Anzeige-Kategorien, Berufe und weitere Addon-Funktionen.",
+        SETTINGS_TEXT = "Die Konfiguration erreichst du jederzeit über /cfm, /cfm menu oder /cfm config. Dort findest du die allgemeinen Optionen sowie die Einstellungen für Anzeige-Kategorien, Berufe und weitere Addon-Funktionen.",
         DONT_SHOW = "Beim nächsten Spielstart nicht mehr anzeigen",
         OPEN_SETTINGS = "Einstellungen öffnen",
         CLOSE = "Schließen",
         LANGUAGE_CURRENT = "Aktuelle Sprache: %s",
         LANGUAGE_SET = "Sprache auf Deutsch umgestellt.",
         LANGUAGE_SET_EN = "Sprache auf Englisch umgestellt.",
-        LANGUAGE_INVALID = "Unbekannte Sprache. Verwende /phlanguage de oder /phlanguage en.",
-        LANGUAGE_HELP = "Verwendung: /phlanguage de|en",
+        LANGUAGE_INVALID = "Unbekannte Sprache. Verwende /cfmlanguage de oder /cfmlanguage en.",
+        LANGUAGE_HELP = "Verwendung: /cfmlanguage de|en",
     },
     en = {
-        WELCOME_TITLE = "Professions Helper",
+        WELCOME_TITLE = "Camp Fire Manager",
         WELCOME_SUBTITLE = "Welcome! Your companion for professions, materials, and craftable items.",
-        OVERVIEW_TITLE = "What does Professions Helper do?",
+        OVERVIEW_TITLE = "What does Camp Fire Manager do?",
         OVERVIEW_TEXT = "The addon helps you keep track of profession resources, materials, skill requirements, and craftable items. You can customize the display to suit your playstyle in the settings.",
         COMMANDS_TITLE = "Official chat commands",
-        CMD_MAIN = "/ph – Open the main menu",
-        CMD_MENU = "/ph menu or /ph config – Open settings",
-        CMD_MATRIX = "/ph matrix – Open PHMatrix",
-        CMD_IDS = "/ph id or /ph tooltip – Open Tooltip ID management",
-        CMD_LOCK = "/ph lock – Lock all addon frames",
-        CMD_UNLOCK = "/ph unlock – Unlock all addon frames",
-        CMD_WELCOME = "/ph welcome – Reopen this welcome screen",
+        CMD_MAIN = "/cfm – Open the main menu",
+        CMD_MENU = "/cfm menu or /cfm config – Open settings",
+        CMD_CAMPFIRE = "/cfm campfire – Open the campfire view",
+        CMD_LOCK = "/cfm lock – Lock all addon frames",
+        CMD_UNLOCK = "/cfm unlock – Unlock all addon frames",
+        CMD_WELCOME = "/cfm welcome – Reopen this welcome screen",
         DEVTOOLS_TITLE = "Development tools",
-        DEV_LANGUAGE = "/phlanguage de|en – Switch language for testing",
+        DEV_LANGUAGE = "/cfmlanguage de|en – Switch language for testing",
         SETTINGS_TITLE = "Settings",
-        SETTINGS_TEXT = "You can open the configuration at any time with /ph, /ph menu, or /ph config. It contains the general options as well as settings for display categories, professions, and other addon features.",
+        SETTINGS_TEXT = "You can open the configuration at any time with /cfm, /cfm menu, or /cfm config. It contains the general options as well as settings for display categories, professions, and other addon features.",
         DONT_SHOW = "Do not show again at next game start",
         OPEN_SETTINGS = "Open settings",
         CLOSE = "Close",
         LANGUAGE_CURRENT = "Current language: %s",
         LANGUAGE_SET = "Language set to German.",
         LANGUAGE_SET_EN = "Language set to English.",
-        LANGUAGE_INVALID = "Unknown language. Use /phlanguage de or /phlanguage en.",
-        LANGUAGE_HELP = "Usage: /phlanguage de|en",
+        LANGUAGE_INVALID = "Unknown language. Use /cfmlanguage de or /cfmlanguage en.",
+        LANGUAGE_HELP = "Usage: /cfmlanguage de|en",
     },
 }
 
@@ -198,7 +196,7 @@ local function DetectLanguage()
 end
 
 function Localization:GetLanguage()
-    local selected = PH.db and PH.db.profile and PH.db.profile.language
+    local selected = CFM.db and CFM.db.profile and CFM.db.profile.language
     if selected == "de" or selected == "en" then
         return selected
     end
@@ -222,17 +220,17 @@ function Localization:SetLanguage(language)
     if language ~= "de" and language ~= "en" then
         return false
     end
-    if not PH.db or not PH.db.profile then
+    if not CFM.db or not CFM.db.profile then
         return false
     end
-    PH.db.profile.language = language
+    CFM.db.profile.language = language
     return true
 end
 
-PH.Localization = Localization
-PH.L = function(key)
+CFM.Localization = Localization
+CFM.L = function(key)
     return Localization:Get(key)
 end
-PH.LSettings = function(text)
+CFM.LSettings = function(text)
     return Localization:GetSettings(text)
 end

@@ -1,10 +1,10 @@
 ## X-Flavor: Forever
 ## X-Expansion: Forever
 ## Interface: 16001
-## Version: 0.1
+## Version: 0.2
 
 ## Title: Camp Fire Manager
-## Notes: Shows your mats and the items you can craft for campfire and manage you campfire-setup.
+## Notes: Manage campfire sets, extensions, professions, recipes, and materials.
 ## Author: Noirrion
 ## SavedVariables: CampFireManagerDB
 ## SavedVariablesPerCharacter: CampFireManagerDB_Char
@@ -16,8 +16,6 @@
 # -------------------------------------------------------
 # Libraries
 # -------------------------------------------------------
-
-# --- CORE LIBRARIES ---
 Libs\LibStub\LibStub.lua
 Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
 Libs\AceAddon-3.0\AceAddon-3.0.xml
@@ -26,8 +24,6 @@ Libs\AceEvent-3.0\AceEvent-3.0.xml
 Libs\AceConsole-3.0\AceConsole-3.0.xml
 Libs\AceGUI-3.0\AceGUI-3.0.xml
 Libs\AceConfig-3.0\AceConfig-3.0.xml
-
-# --- UTILITY LIBRARIES ---
 Libs\AceTimer-3.0\AceTimer-3.0.xml
 Libs\AceSerializer-3.0\AceSerializer-3.0.xml
 Libs\AceComm-3.0\AceComm-3.0.xml
@@ -40,24 +36,17 @@ Libs\LibSharedMedia-3.0\lib.xml
 Libs\AceGUI-3.0-SharedMediaWidgets\widget.xml
 
 # -------------------------------------------------------
-# Core Addon Files
+# CFM Core and data
 # -------------------------------------------------------
-Core.lua
+cfmcore.lua
+cfmforever.lua
 
 # -------------------------------------------------------
-# Expansion / Data Files
+# CFM systems
 # -------------------------------------------------------
-Forever.lua
-
-# -------------------------------------------------------
-# Addon Systems
-# -------------------------------------------------------
-Localization.lua
-Settings.lua
-Visuals.lua
-Welcome.lua
-InputMode.lua
-InputModeFishing.lua
-RecipeInputMode.lua
-ItemMatrix.lua
-PHTooltipIDs.lua
+cfmlocalization.lua
+cfmsettings.lua
+cfmvisuals.lua
+cfmwelcome.lua
+cfminputmode.lua
+cfmrecipeinputmode.lua
